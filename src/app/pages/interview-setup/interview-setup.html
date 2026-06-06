@@ -1,0 +1,88 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Mock session</p>
+    <h1>Start Interview</h1>
+  </div>
+</section>
+
+<form class="setup-panel" (ngSubmit)="startInterview()">
+  <label>
+    <span>Topic</span>
+    <select name="questionListId" [(ngModel)]="selectedQuestionListId" [disabled]="isLoading()">
+      <option [ngValue]="null">Select topic</option>
+      <option *ngFor="let list of questionLists()" [ngValue]="list.id">
+        {{ list.title }} ({{ list.questionCount }} questions)
+      </option>
+    </select>
+  </label>
+
+  <label>
+    <span>Total duration</span>
+    <div class="input-with-unit">
+      <input
+        type="number"
+        name="totalDurationMinutes"
+        [(ngModel)]="totalDurationMinutes"
+        min="1"
+        required
+      />
+      <span>min</span>
+    </div>
+  </label>
+
+  <label>
+    <span>Per question</span>
+    <div class="input-with-unit">
+      <input
+        type="number"
+        name="questionDurationSeconds"
+        [(ngModel)]="questionDurationSeconds"
+        min="10"
+        required
+      />
+      <span>sec</span>
+    </div>
+  </label>
+
+  <button class="primary-button" type="submit" [disabled]="isLoading()">
+    {{ isLoading() ? 'Preparing...' : 'Start Interview' }}
+  </button>
+</form>
+
+<p class="error-message" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+
+<section class="guide-panel">
+  <div class="instructions">
+    <h2>Instructions</h2>
+    <p>
+      This is a mock interview tool that will display questions one by one. For each question,
+      answer it the way you would in a real interview. If you are in a private place, try answering
+      out loud. If you are in public, you can answer silently or in your mind.
+    </p>
+    <p>
+      You will evaluate your own performance for each question. Based on your personal assessment,
+      select one of the scoring options.
+    </p>
+  </div>
+
+  <div class="scoring">
+    <h2>Scoring</h2>
+    <div class="score-grid">
+      <div class="score-item">
+        <span>Failed</span>
+        <strong>0 points</strong>
+        <p>Select this if you could not answer the question, blanked out, or gave an incorrect or unsatisfactory answer.</p>
+      </div>
+      <div class="score-item">
+        <span>Can be better</span>
+        <strong>1 point</strong>
+        <p>Select this if you were able to answer but feel your response needs improvement.</p>
+      </div>
+      <div class="score-item">
+        <span>Perfect</span>
+        <strong>2 points</strong>
+        <p>Select this if you feel your answer was interview-ready and confidently delivered.</p>
+      </div>
+    </div>
+  </div>
+</section>

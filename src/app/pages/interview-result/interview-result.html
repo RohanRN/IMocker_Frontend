@@ -1,0 +1,53 @@
+<section class="result" *ngIf="summary() as result">
+  <header class="result-header">
+    <div>
+      <p class="eyebrow">{{ result.topicTitle }}</p>
+      <h1>Interview Result</h1>
+      <p class="reason">{{ endedReasonLabel(result) }}</p>
+    </div>
+
+    <a class="primary-link" routerLink="/interview/setup">Start Another</a>
+  </header>
+
+  <section class="score-panel">
+    <div class="score-circle">
+      <strong>{{ result.percentage }}%</strong>
+      <span>{{ result.score }} / {{ result.maxScore }} points</span>
+    </div>
+
+    <div class="summary-grid">
+      <div>
+        <span>Attempted</span>
+        <strong>{{ result.attemptedQuestions }} / {{ result.totalQuestions }}</strong>
+      </div>
+      <div>
+        <span>Perfect</span>
+        <strong>{{ result.perfectCount }}</strong>
+      </div>
+      <div>
+        <span>Can be better</span>
+        <strong>{{ result.canBeBetterCount }}</strong>
+      </div>
+      <div>
+        <span>Failed</span>
+        <strong>{{ result.failedCount }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="response-list">
+    <h2>Question Review</h2>
+
+    <article class="response-card" *ngFor="let response of result.responses; let i = index">
+      <div class="question-number">{{ i + 1 }}</div>
+
+      <div class="response-content">
+        <p>{{ response.questionText }}</p>
+        <div class="meta">
+          <span [class]="statusClass(response.status)">{{ statusLabel(response.status) }}</span>
+          <span>{{ formatTime(response.timeTakenSeconds) }}</span>
+        </div>
+      </div>
+    </article>
+  </section>
+</section>

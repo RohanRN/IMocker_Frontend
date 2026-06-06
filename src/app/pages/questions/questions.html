@@ -1,0 +1,57 @@
+<a class="back-link" routerLink="/question-lists">Back to Question Lists</a>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Question list #{{ questionListId }}</p>
+    <h1>Questions</h1>
+  </div>
+  <span class="count">{{ questions.length }} questions</span>
+</section>
+
+<form class="create-panel" (ngSubmit)="addQuestion()">
+  <label class="question-field">
+    <span>Question</span>
+    <textarea
+      name="questionText"
+      [(ngModel)]="newQuestionText"
+      placeholder="Enter interview question"
+      rows="4"
+      required
+    ></textarea>
+  </label>
+
+  <label>
+    <span>Difficulty</span>
+    <select name="difficulty" [(ngModel)]="newDifficulty">
+      <option value="EASY">Easy</option>
+      <option value="MEDIUM">Medium</option>
+      <option value="HARD">Hard</option>
+    </select>
+  </label>
+
+  <button class="primary-button" type="submit">
+    Add Question
+  </button>
+</form>
+
+<div class="empty-state" *ngIf="questions.length === 0">
+  No questions added yet.
+</div>
+
+<section class="question-list">
+  <article class="question-card" *ngFor="let question of questions; let i = index">
+    <div class="question-number">{{ i + 1 }}</div>
+
+    <div class="question-content">
+      <p>{{ question.questionText }}</p>
+      <div class="meta">
+        <span>{{ question.difficulty }}</span>
+        <span>{{ question.active ? 'Active' : 'Inactive' }}</span>
+      </div>
+    </div>
+
+    <button class="danger-button" (click)="deleteQuestion(question.id)">
+      Delete
+    </button>
+  </article>
+</section>

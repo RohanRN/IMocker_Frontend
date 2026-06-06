@@ -1,0 +1,59 @@
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Question bank</p>
+    <h1>Question Lists</h1>
+  </div>
+  <span class="count">{{ questionLists.length }} lists</span>
+</section>
+
+<form class="create-panel" (ngSubmit)="createQuestionList()">
+  <label>
+    <span>Title</span>
+    <input
+      type="text"
+      name="title"
+      [(ngModel)]="newTitle"
+      placeholder="Core Java"
+      required
+    />
+  </label>
+
+  <label>
+    <span>Description</span>
+    <input
+      type="text"
+      name="description"
+      [(ngModel)]="newDescription"
+      placeholder="Collections, OOP, streams"
+    />
+  </label>
+
+  <button class="primary-button" type="submit">Add List</button>
+</form>
+
+<div class="empty-state" *ngIf="questionLists.length === 0">
+  No question lists yet. Add your first list above.
+</div>
+
+<section class="list-grid">
+  <article class="list-card" *ngFor="let list of questionLists">
+    <div>
+      <h2>{{ list.title }}</h2>
+      <p>{{ list.description || 'No description added.' }}</p>
+    </div>
+
+    <div class="card-footer">
+      <span>{{ list.questionCount }} questions</span>
+
+      <div class="actions">
+        <button class="secondary-button" [routerLink]="['/question-lists', list.id, 'questions']">
+          View Questions
+        </button>
+
+        <button class="danger-button" (click)="deleteQuestionList(list.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,46 @@
+<section class="runner" *ngIf="config() as session">
+  <header class="runner-header">
+    <div>
+      <p class="eyebrow">{{ session.topicTitle }}</p>
+      <h1>Mock Interview</h1>
+    </div>
+
+    <button class="secondary-button" type="button" (click)="finishNow()">
+      End Interview
+    </button>
+  </header>
+
+  <section class="timer-grid">
+    <div class="timer-card">
+      <span>Total Time</span>
+      <strong>{{ formatTime(totalRemainingSeconds()) }}</strong>
+    </div>
+
+    <div class="timer-card">
+      <span>Question Time</span>
+      <strong>{{ formatTime(questionRemainingSeconds()) }}</strong>
+    </div>
+
+    <div class="timer-card">
+      <span>Progress</span>
+      <strong>{{ progressText() }}</strong>
+    </div>
+  </section>
+
+  <article class="question-panel" *ngIf="currentQuestion() as question">
+    <div class="question-label">Question {{ currentIndex() + 1 }}</div>
+    <p>{{ question.questionText }}</p>
+
+    <div class="response-actions">
+      <button class="failed-button" type="button" (click)="selectStatus('FAILED')">
+        Failed
+      </button>
+      <button class="better-button" type="button" (click)="selectStatus('COULD_BE_BETTER')">
+        Can be better
+      </button>
+      <button class="perfect-button" type="button" (click)="selectStatus('PERFECT')">
+        Perfect
+      </button>
+    </div>
+  </article>
+</section>
